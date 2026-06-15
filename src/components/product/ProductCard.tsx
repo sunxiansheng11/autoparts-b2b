@@ -4,7 +4,104 @@ import { ArrowRight } from "lucide-react";
 import type { Product } from "@/types/product";
 import { Badge } from "@/components/common/Badge";
 import { categoryName, type Locale, withLocale } from "@/lib/i18n";
-import { assetPath } from "@/lib/site";
+import { assetPath, siteConfig } from "@/lib/site";
+
+const productCardCopy: Record<
+  string,
+  {
+    en: { title: string; summary: string };
+    zh: { title: string; summary: string };
+  }
+> = {
+  "oil-filters": {
+    en: {
+      title: "Automotive Oil Filters",
+      summary: "Oil filters for passenger cars and commercial vehicle service.",
+    },
+    zh: {
+      title: "汽车机油滤芯",
+      summary: "各种乘用车和货运车的机油滤芯。",
+    },
+  },
+  "air-filters": {
+    en: {
+      title: "Automotive Air Filters",
+      summary: "Engine air filters for passenger cars and commercial vehicles.",
+    },
+    zh: {
+      title: "汽车空气滤芯",
+      summary: "各种乘用车和货运车的发动机空气滤芯。",
+    },
+  },
+  "cabin-filters": {
+    en: {
+      title: "Automotive Cabin Filters",
+      summary: "Cabin air filters for passenger cars and commercial vehicles.",
+    },
+    zh: {
+      title: "汽车空调滤芯",
+      summary: "各种乘用车和货运车的空调滤芯。",
+    },
+  },
+  "fuel-filters": {
+    en: {
+      title: "Automotive Fuel Filters",
+      summary: "Fuel filters for passenger cars and commercial vehicle service.",
+    },
+    zh: {
+      title: "汽车燃油滤芯",
+      summary: "各种乘用车和货运车的燃油滤芯。",
+    },
+  },
+  "wiper-blades": {
+    en: {
+      title: "Automotive Wiper Blades",
+      summary: "Wiper blades for passenger cars and commercial vehicles.",
+    },
+    zh: {
+      title: "汽车雨刷片",
+      summary: "各种乘用车和货运车的雨刷片。",
+    },
+  },
+};
+
+function getCardCopy(product: Product, locale: Locale) {
+  return productCardCopy[product.category_slug]?.[locale] ?? {
+    title: product.product_name,
+    summary:
+      locale === "zh"
+        ? "适用于乘用车和货运车的常用汽车配件。"
+        : "Fast-moving auto parts for passenger cars and commercial vehicles.",
+  };
+}
+
+function buildMailto(product: Product, locale: Locale) {
+  const copy = getCardCopy(product, locale);
+  const subject =
+    locale === "zh"
+      ? `询价：${copy.title}`
+      : `Product inquiry: ${copy.title}`;
+  const body =
+    locale === "zh"
+      ? [
+          "您好，我想咨询这个产品：",
+          "",
+          `产品：${copy.title}`,
+          `页面：${withLocale(`/products/${product.category_slug}/${product.slug}`, locale)}`,
+          "",
+          "请回复可供应型号、数量、包装方式和报价信息。谢谢。",
+        ].join("\n")
+      : [
+          "Hello, I would like to ask about this product:",
+          "",
+          `Product: ${copy.title}`,
+          `Page: ${withLocale(`/products/${product.category_slug}/${product.slug}`, locale)}`,
+          "",
+          "Please reply with available models, quantity terms, packing options, and quotation details. Thank you.",
+        ].join("\n");
+
+  return `mailto:${siteConfig.salesEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export function ProductCard({
   product,
@@ -14,6 +111,8 @@ export function ProductCard({
   locale?: Locale;
 }) {
   const href = withLocale(`/products/${product.category_slug}/${product.slug}`, locale);
+  const copy = getCardCopy(product, locale);
+  const mailto = buildMailto(product, locale);
 
   return (
     <article className="overflow-hidden rounded-lg border border-border bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -35,34 +134,19 @@ export function ProductCard({
         </div>
         <h3 className="text-lg font-semibold leading-tight text-navy">
           <Link href={href}>
-            {product.product_name}
+            {copy.title}
           </Link>
         </h3>
-        <dl className="mt-4 grid gap-2 text-sm text-muted">
-          <div className="flex justify-between gap-4">
-            <dt>{locale === "zh" ? "零件号" : "Part No."}</dt>
-            <dd className="font-medium text-foreground">{product.part_no}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt>MOQ</dt>
-            <dd className="font-medium text-foreground">{product.moq}</dd>
-          </div>
-          <div className="flex justify-between gap-4">
-            <dt>{locale === "zh" ? "交期" : "Lead time"}</dt>
-            <dd className="font-medium text-foreground">{product.lead_time}</dd>
-          </div>
-        </dl>
-        <p className="mt-4 line-clamp-2 text-sm text-muted">
-          {locale === "zh" ? "OE 预览" : "OE preview"}:{" "}
-          {product.oe_numbers.slice(0, 3).join(", ")}
+        <p className="mt-3 min-h-[3rem] text-sm leading-6 text-muted">
+          {copy.summary}
         </p>
-        <Link
+        <a
           className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent-blue hover:text-navy"
-          href={href}
+          href={mailto}
         >
           {locale === "zh" ? "询价此产品" : "Request quote for this part"}
           <ArrowRight className="h-4 w-4" />
-        </Link>
+        </a>
       </div>
     </article>
   );
