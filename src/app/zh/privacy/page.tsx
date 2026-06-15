@@ -13,7 +13,7 @@ export default function ChinesePrivacyPage() {
       <SectionHeader
         eyebrow="隐私说明"
         title="询盘信息仅用于采购沟通"
-        description="公司、联系人、国家、产品和留言信息仅用于处理 RFQ 和销售沟通。正式上线前建议替换为经过法律审核的隐私政策。"
+        description="公司、联系人、国家、产品和留言信息仅用于处理询盘、产品匹配和销售沟通。"
       />
     </div>
   );

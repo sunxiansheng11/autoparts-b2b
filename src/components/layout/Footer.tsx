@@ -69,13 +69,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5">
-        <div className="industrial-shell text-xs text-white/60">
-          {locale === "zh"
-            ? "当前网站包含示例内容。正式上线前请替换真实公司、产品和联系方式。"
-            : "Sample website content. Replace company, product, and contact details with verified business information before public launch."}
-        </div>
-      </div>
     </footer>
   );
 }

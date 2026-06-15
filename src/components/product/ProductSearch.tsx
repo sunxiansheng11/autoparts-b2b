@@ -7,6 +7,15 @@ import { searchProducts } from "@/lib/product-search";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { categoryName, type Locale } from "@/lib/i18n";
 
+function uniqueProductsByCategory(products: Product[]) {
+  const seen = new Set<string>();
+  return products.filter((product) => {
+    if (seen.has(product.category_slug)) return false;
+    seen.add(product.category_slug);
+    return true;
+  });
+}
+
 export function ProductSearch({
   products,
   categories,
@@ -24,6 +33,7 @@ export function ProductSearch({
     () => searchProducts(products, query, category),
     [products, query, category],
   );
+  const categoryResults = useMemo(() => uniqueProductsByCategory(results), [results]);
 
   return (
     <div>
@@ -65,9 +75,9 @@ export function ProductSearch({
         </label>
       </div>
       <p className="mb-4 text-sm text-muted">
-        {locale === "zh" ? `匹配到 ${results.length} 个产品` : `${results.length} matching items`}
+        {locale === "zh" ? `匹配到 ${categoryResults.length} 个产品` : `${categoryResults.length} matching items`}
       </p>
-      <ProductGrid locale={locale} products={results} />
+      <ProductGrid locale={locale} products={categoryResults} />
     </div>
   );
 }

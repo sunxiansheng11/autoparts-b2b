@@ -66,7 +66,7 @@ export default async function ChineseProductDetailPage({ params }: Props) {
           <section className="grid gap-8 rounded-lg border border-border bg-white p-6 md:grid-cols-[0.9fr_1.1fr]">
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-background">
               <Image
-                alt={`${product.product_name} 示例产品图`}
+                alt={product.product_name}
                 className="object-cover"
                 fill
                 priority
@@ -76,14 +76,12 @@ export default async function ChineseProductDetailPage({ params }: Props) {
             <div>
               <div className="flex flex-wrap gap-2">
                 <Badge>{categoryZh}</Badge>
-                <Badge>示例数据</Badge>
               </div>
               <h1 className="mt-4 text-4xl font-semibold tracking-tight text-navy">
                 {product.product_name}
               </h1>
               <p className="mt-4 text-lg leading-8 text-muted">
-                本页面用于展示 {product.product_name} 的 B2B 询盘结构。FOB
-                价格需要在数量、OE 和包装确认后提供。
+                {product.product_name} 的 FOB 价格需要在数量、OE 和包装确认后提供。
               </p>
               <dl className="mt-6 grid gap-3 text-sm md:grid-cols-2">
                 {[
@@ -108,7 +106,7 @@ export default async function ChineseProductDetailPage({ params }: Props) {
             <SectionHeader
               eyebrow="OE 匹配"
               title="OE 号和交叉参考号"
-              description="这些参考号用于展示搜索结构。真实适配关系需在下单前再次确认。"
+              description="适配关系需在下单前根据 OE 号、尺寸或产品照片再次确认。"
             />
             <CrossReferenceTable locale="zh" product={product} />
           </section>

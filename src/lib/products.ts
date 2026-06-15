@@ -49,6 +49,26 @@ export function getFeaturedProducts(limit = 6) {
     .slice(0, limit);
 }
 
+export function getFeaturedCategoryProducts() {
+  const categoryOrder = [
+    "oil-filters",
+    "fuel-filters",
+    "air-filters",
+    "cabin-filters",
+    "wiper-blades",
+  ];
+  const publishedProducts = getPublishedProducts();
+
+  return categoryOrder
+    .map((categorySlug) =>
+      publishedProducts.find(
+        (product) => product.category_slug === categorySlug && product.featured,
+      ) ||
+      publishedProducts.find((product) => product.category_slug === categorySlug),
+    )
+    .filter((product): product is Product => Boolean(product));
+}
+
 export function getProductsByCategory(categorySlug: string) {
   return getPublishedProducts().filter(
     (product) => product.category_slug === categorySlug,

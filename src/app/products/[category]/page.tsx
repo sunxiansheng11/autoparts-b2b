@@ -101,7 +101,7 @@ export default async function CategoryPage({ params }: Props) {
       </section>
       <SectionHeader
         eyebrow="Product list"
-        title={`${category.name} sample products`}
+        title={`${category.name} products`}
         description="Filter within this category or search by OE and cross-reference number."
       />
       <ProductSearch

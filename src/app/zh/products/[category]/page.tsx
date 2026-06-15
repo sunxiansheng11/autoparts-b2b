@@ -91,7 +91,7 @@ export default async function ChineseCategoryPage({ params }: Props) {
       </section>
       <SectionHeader
         eyebrow="产品列表"
-        title={`${name} 示例产品`}
+        title={`${name} 产品`}
         description="在当前分类内搜索 OE 号、交叉参考号、零件号或车型应用。"
       />
       <ProductSearch

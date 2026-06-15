@@ -7,7 +7,7 @@ import { RfqProcess } from "@/components/sections/RfqProcess";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { getCategories } from "@/lib/categories";
-import { getFeaturedProducts } from "@/lib/products";
+import { getFeaturedCategoryProducts } from "@/lib/products";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -19,7 +19,7 @@ export const metadata = createMetadata({
 
 export default function ChineseHome() {
   const categories = getCategories();
-  const featured = getFeaturedProducts();
+  const featured = getFeaturedCategoryProducts();
 
   return (
     <>
@@ -29,7 +29,7 @@ export default function ChineseHome() {
         <SectionHeader
           eyebrow="产品分类"
           title="面向海外采购商的快消汽配产品线"
-          description="客户可以从一个分类开始，也可以发送混合 OE 清单。产品页面由 CSV 数据生成，后期扩展产品时不需要硬编码页面。"
+          description="客户可以从一个分类开始，也可以发送混合 OE 清单，便于快速确认可供应产品和报价条件。"
         />
         <CategoryCards categories={categories} locale="zh" />
       </section>
@@ -54,9 +54,9 @@ export default function ChineseHome() {
       <section className="bg-white py-16">
         <div className="industrial-shell">
           <SectionHeader
-            eyebrow="示例产品"
-            title="由 CSV 数据生成的产品页面"
-            description="当前产品为 sample data，用于展示结构和页面效果。正式上线前请替换为真实产品数据和图片。"
+            eyebrow="产品展示"
+            title="常用产品分类"
+            description="按常用采购分类展示，点击询价可查看邮箱、电话、微信和 WhatsApp 联系方式。"
           />
           <ProductGrid locale="zh" products={featured} />
         </div>

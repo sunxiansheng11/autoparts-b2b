@@ -1,9 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Mail, MessageCircle, Phone, X } from "lucide-react";
+import { useState } from "react";
 import type { Product } from "@/types/product";
-import { Badge } from "@/components/common/Badge";
-import { categoryName, type Locale, withLocale } from "@/lib/i18n";
+import { type Locale, withLocale } from "@/lib/i18n";
 import { assetPath, siteConfig } from "@/lib/site";
 
 const productCardCopy: Record<
@@ -75,34 +77,6 @@ function getCardCopy(product: Product, locale: Locale) {
   };
 }
 
-function buildMailto(product: Product, locale: Locale) {
-  const copy = getCardCopy(product, locale);
-  const subject =
-    locale === "zh"
-      ? `询价：${copy.title}`
-      : `Product inquiry: ${copy.title}`;
-  const body =
-    locale === "zh"
-      ? [
-          "您好，我想咨询这个产品：",
-          "",
-          `产品：${copy.title}`,
-          `页面：${withLocale(`/products/${product.category_slug}/${product.slug}`, locale)}`,
-          "",
-          "请回复可供应型号、数量、包装方式和报价信息。谢谢。",
-        ].join("\n")
-      : [
-          "Hello, I would like to ask about this product:",
-          "",
-          `Product: ${copy.title}`,
-          `Page: ${withLocale(`/products/${product.category_slug}/${product.slug}`, locale)}`,
-          "",
-          "Please reply with available models, quantity terms, packing options, and quotation details. Thank you.",
-        ].join("\n");
-
-  return `mailto:${siteConfig.salesEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 export function ProductCard({
   product,
   locale = "en",
@@ -112,42 +86,116 @@ export function ProductCard({
 }) {
   const href = withLocale(`/products/${product.category_slug}/${product.slug}`, locale);
   const copy = getCardCopy(product, locale);
-  const mailto = buildMailto(product, locale);
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const contactRows = [
+    {
+      icon: Mail,
+      label: locale === "zh" ? "邮箱" : "Email",
+      value: siteConfig.salesEmail,
+    },
+    {
+      icon: Phone,
+      label: locale === "zh" ? "电话" : "Phone",
+      value: siteConfig.phone,
+    },
+    {
+      label: locale === "zh" ? "微信" : "WeChat",
+      value: siteConfig.wechat,
+    },
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: siteConfig.whatsapp,
+    },
+  ];
 
   return (
-    <article className="overflow-hidden rounded-lg border border-border bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
-      <Link href={href}>
-        <div className="relative aspect-[4/3] bg-background">
-          <Image
-            alt={`${product.product_name} ${locale === "zh" ? "示例产品图" : "sample product visual"}`}
-            className="object-cover"
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            src={assetPath(product.image_main)}
-          />
+    <>
+      <article className="overflow-hidden rounded-lg border border-border bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <Link href={href}>
+          <div className="relative aspect-[4/3] bg-background">
+            <Image
+              alt={copy.title}
+              className="object-cover"
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              src={assetPath(product.image_main)}
+            />
+          </div>
+        </Link>
+        <div className="p-5">
+          <h3 className="text-lg font-semibold leading-tight text-navy">
+            <Link href={href}>{copy.title}</Link>
+          </h3>
+          <p className="mt-3 min-h-[3rem] text-sm leading-6 text-muted">
+            {copy.summary}
+          </p>
+          <button
+            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent-blue hover:text-navy"
+            onClick={() => setIsContactOpen(true)}
+            type="button"
+          >
+            {locale === "zh" ? "询价此产品" : "Request quote for this part"}
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
-      </Link>
-      <div className="p-5">
-        <div className="mb-3 flex flex-wrap gap-2">
-          <Badge>{categoryName(product.category_slug, product.category, locale)}</Badge>
-          <Badge>{locale === "zh" ? "示例数据" : "Sample data"}</Badge>
-        </div>
-        <h3 className="text-lg font-semibold leading-tight text-navy">
-          <Link href={href}>
-            {copy.title}
-          </Link>
-        </h3>
-        <p className="mt-3 min-h-[3rem] text-sm leading-6 text-muted">
-          {copy.summary}
-        </p>
-        <a
-          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent-blue hover:text-navy"
-          href={mailto}
+      </article>
+
+      {isContactOpen ? (
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-50 grid place-items-center bg-navy/45 px-4"
+          role="dialog"
         >
-          {locale === "zh" ? "询价此产品" : "Request quote for this part"}
-          <ArrowRight className="h-4 w-4" />
-        </a>
-      </div>
-    </article>
+          <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-semibold text-accent-blue">
+                  {copy.title}
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold text-navy">
+                  {locale === "zh" ? "联系方式" : "Contact details"}
+                </h2>
+              </div>
+              <button
+                aria-label={locale === "zh" ? "关闭" : "Close"}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border text-navy hover:bg-background"
+                onClick={() => setIsContactOpen(false)}
+                type="button"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mt-6 grid gap-3">
+              {contactRows.map((row) => {
+                const Icon = row.icon;
+                return (
+                  <div
+                    className="flex items-center gap-3 rounded-md border border-border bg-background p-3 text-sm"
+                    key={row.label}
+                  >
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-white text-navy">
+                      {Icon ? (
+                        <Icon className="h-4 w-4" />
+                      ) : (
+                        <span className="text-xs font-semibold">
+                          {locale === "zh" ? "微信" : "WX"}
+                        </span>
+                      )}
+                    </span>
+                    <span>
+                      <span className="block text-xs text-muted">
+                        {row.label}
+                      </span>
+                      <span className="font-semibold text-navy">{row.value}</span>
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </>
   );
 }

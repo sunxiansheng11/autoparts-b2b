@@ -67,7 +67,7 @@ export default async function ProductDetailPage({ params }: Props) {
           <section className="grid gap-8 rounded-lg border border-border bg-white p-6 md:grid-cols-[0.9fr_1.1fr]">
             <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-background">
               <Image
-                alt={`${product.product_name} sample visual`}
+                alt={product.product_name}
                 className="object-cover"
                 fill
                 priority
@@ -77,7 +77,6 @@ export default async function ProductDetailPage({ params }: Props) {
             <div>
               <div className="flex flex-wrap gap-2">
                 <Badge>{product.category}</Badge>
-                <Badge>Sample data</Badge>
               </div>
               <h1 className="mt-4 text-4xl font-semibold tracking-tight text-navy">
                 {product.product_name}
@@ -109,7 +108,7 @@ export default async function ProductDetailPage({ params }: Props) {
             <SectionHeader
               eyebrow="OE matching"
               title="OE and cross-reference numbers"
-              description="Use these sample references for search structure only. Real fitment should be verified before order."
+              description="Fitment should be verified before order using OE numbers, dimensions, or product photos."
             />
             <CrossReferenceTable product={product} />
           </section>

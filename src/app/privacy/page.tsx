@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <SectionHeader
         eyebrow="Privacy"
         title="RFQ data is used to respond to sourcing inquiries"
-        description="Company, contact, country, product, and message details are collected only to process RFQs and sales communication. Replace this page with a lawyer-reviewed policy before public launch."
+        description="Company, contact, country, product, and message details are collected only to process inquiries, product matching, and sales communication."
       />
     </div>
   );

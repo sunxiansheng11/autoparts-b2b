@@ -7,7 +7,7 @@ import { RfqProcess } from "@/components/sections/RfqProcess";
 import { TrustStrip } from "@/components/sections/TrustStrip";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { getCategories } from "@/lib/categories";
-import { getFeaturedProducts } from "@/lib/products";
+import { getFeaturedCategoryProducts } from "@/lib/products";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -18,7 +18,7 @@ export const metadata = createMetadata({
 
 export default function Home() {
   const categories = getCategories();
-  const featured = getFeaturedProducts();
+  const featured = getFeaturedCategoryProducts();
 
   return (
     <>
@@ -28,7 +28,7 @@ export default function Home() {
         <SectionHeader
           eyebrow="Product categories"
           title="Fast-moving ranges for aftermarket buyers"
-          description="Start with one category or send a mixed OE list. Product pages are generated from CSV data so the site can scale without hardcoding."
+          description="Start with one category or send a mixed OE list so we can confirm available parts and quotation terms quickly."
         />
         <CategoryCards categories={categories} />
       </section>
@@ -53,9 +53,9 @@ export default function Home() {
       <section className="bg-white py-16">
         <div className="industrial-shell">
           <SectionHeader
-            eyebrow="Featured sample data"
-            title="Example products generated from CSV"
-            description="These are sample records for structure and layout. Replace them with verified products before launch."
+            eyebrow="Product display"
+            title="Common product categories"
+            description="Browse common sourcing categories. Use the inquiry button to view email, phone, WeChat, and WhatsApp contact details."
           />
           <ProductGrid products={featured} />
         </div>

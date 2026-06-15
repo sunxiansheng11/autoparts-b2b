@@ -3,7 +3,7 @@
     "name": "Oil Filters",
     "slug": "oil-filters",
     "description": "Spin-on and cartridge oil filters for aftermarket importers and distributor line cards.",
-    "hero": "Source oil filters with OE number matching, sample support, neutral packing, and mixed-SKU trial order coordination.",
+    "hero": "Source oil filters with OE number matching, neutral packing, and mixed-SKU trial order coordination.",
     "applications": ["Passenger cars", "Light commercial vehicles", "Repair chain replenishment", "Aftermarket distributor ranges"],
     "faqs": [
       {
@@ -42,7 +42,7 @@
     "faqs": [
       {
         "question": "Do you support activated carbon cabin filters?",
-        "answer": "Sample data includes both standard and activated carbon options. Real availability is confirmed after OE and quantity review."
+        "answer": "Standard and activated carbon options can be discussed after OE and quantity review."
       },
       {
         "question": "How are cabin filters packed?",
@@ -59,7 +59,7 @@
     "faqs": [
       {
         "question": "Can you confirm fuel filter dimensions?",
-        "answer": "Dimensions can be checked against sample photos, drawings, and supplier data before quotation."
+        "answer": "Dimensions can be checked against product photos, drawings, and supplier data before quotation."
       },
       {
         "question": "Are certificates listed publicly?",
@@ -71,7 +71,7 @@
     "name": "Wiper Blades",
     "slug": "wiper-blades",
     "description": "Universal, hybrid, and flat wiper blades for wholesalers and e-commerce sellers.",
-    "hero": "Develop wiper blade SKUs with size options, adapter notes, packaging choices, and sample terms.",
+    "hero": "Develop wiper blade SKUs with size options, adapter notes, and packaging choices.",
     "applications": ["Wholesaler ranges", "E-commerce multipacks", "Seasonal promotions", "Fleet replacement programs"],
     "faqs": [
       {
