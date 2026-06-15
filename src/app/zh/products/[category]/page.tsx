@@ -51,7 +51,7 @@ export default async function ChineseCategoryPage({ params }: Props) {
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">{name}</h1>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-white/75">
-          面向海外进口商、批发商和分销商的 {name} 采购页面，支持 OE 交叉参考、包装方案、
+          面向海外进口商、批发商和分销商的 {name} 采购页面，支持 OE 交叉参考、包装协调、
           样品条款、MOQ 和 FOB 港口确认。
         </p>
       </div>
@@ -83,9 +83,9 @@ export default async function ChineseCategoryPage({ params }: Props) {
           </ul>
           <Link
             className="mt-6 inline-flex rounded-md bg-accent-orange px-4 py-3 font-semibold text-white"
-            href="/zh/rfq"
+            href="/zh/contact"
           >
-            发送分类询盘
+            联系我们
           </Link>
         </div>
       </section>

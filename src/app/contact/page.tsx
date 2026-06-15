@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Contact",
   description:
-    "Contact Autoflow Parts for automotive filters, wiper blades, OE matching, and RFQ support.",
+    "Contact Autoflow Parts for automotive filters, wiper blades, OE matching, and sourcing support.",
   path: "/contact",
 });
 
@@ -17,12 +17,14 @@ export default function ContactPage() {
         <SectionHeader
           eyebrow="Contact"
           title="Send product lists, OE numbers, and packing requirements"
-          description="Use RFQ for structured inquiries or email the sales team with your current sourcing list."
+          description="The site is temporarily hosted as a static GitHub page, so online form collection is paused. Please contact us by email, phone, WeChat, or WhatsApp."
         />
         <dl className="grid gap-4 rounded-lg border border-border bg-white p-6">
           {[
             ["Company", siteConfig.companyName],
             ["Business email", siteConfig.salesEmail],
+            ["Phone", siteConfig.phone],
+            ["WeChat", siteConfig.wechat],
             ["WhatsApp", siteConfig.whatsapp],
             ["Service location", siteConfig.serviceLocation],
             ["Working hours", siteConfig.workingHours],

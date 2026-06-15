@@ -16,8 +16,8 @@ export default function ChineseWiperGuidePage() {
         title="雨刷片采购指南"
         description="在试单前确认雨刷类型、尺寸组合、接头要求、包装、样品条款和外箱计划。"
       />
-      <Link className="rounded-md bg-accent-orange px-5 py-3 font-semibold text-white" href="/zh/rfq">
-        发送雨刷询盘
+      <Link className="rounded-md bg-accent-orange px-5 py-3 font-semibold text-white" href="/zh/contact">
+        联系雨刷采购
       </Link>
     </div>
   );

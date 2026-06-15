@@ -7,9 +7,8 @@ const highlights = {
   "Dimension verification",
   "Packing inspection",
   "Pre-shipment photo confirmation",
-  "Certificate handling upon request",
   ],
-  zh: ["供应商筛选", "样品检查", "尺寸核对", "包装检查", "出货前照片确认", "证书按需处理"],
+  zh: ["供应商筛选", "样品检查", "尺寸核对", "包装检查", "出货前照片确认"],
 } satisfies Record<Locale, string[]>;
 
 export function QualityHighlights({ locale = "en" }: { locale?: Locale }) {

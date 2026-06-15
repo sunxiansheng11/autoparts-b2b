@@ -43,9 +43,9 @@ export function HeroIndustrial({ locale = "en" }: { locale?: Locale }) {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               className="inline-flex items-center justify-center gap-2 rounded-md bg-accent-orange px-5 py-3 font-semibold text-white hover:bg-orange-600"
-              href={withLocale("/rfq", locale)}
+              href={withLocale("/contact", locale)}
             >
-              {locale === "zh" ? "发送询盘" : "Send Your RFQ"}
+              {locale === "zh" ? "联系我们" : "Contact Us"}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link

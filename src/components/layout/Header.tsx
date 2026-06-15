@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Languages, Send } from "lucide-react";
+import { Languages, MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/lib/site";
 import { MobileNav } from "@/components/layout/MobileNav";
@@ -12,7 +12,6 @@ const navLinks: Record<Locale, [string, string][]> = {
     ["Products", "/products"],
     ["Cross Reference", "/cross-reference"],
     ["Quality", "/quality"],
-    ["Packing", "/packing"],
     ["Shipping", "/shipping"],
     ["Blog", "/blog"],
   ],
@@ -20,7 +19,6 @@ const navLinks: Record<Locale, [string, string][]> = {
     ["产品中心", "/products"],
     ["OE 交叉查询", "/cross-reference"],
     ["质量流程", "/quality"],
-    ["包装方案", "/packing"],
     ["物流出口", "/shipping"],
     ["采购文章", "/blog"],
   ],
@@ -71,10 +69,10 @@ export function Header() {
           </div>
           <Link
             className="inline-flex items-center gap-2 rounded-md bg-accent-orange px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-orange-600"
-            href={withLocale("/rfq", locale)}
+            href={withLocale("/contact", locale)}
           >
-            <Send className="h-4 w-4" />
-            {locale === "zh" ? "发送询盘" : "Send RFQ"}
+            <MessageCircle className="h-4 w-4" />
+            {locale === "zh" ? "联系我们" : "Contact Us"}
           </Link>
         </div>
         <MobileNav locale={locale} links={navLinks[locale]} />

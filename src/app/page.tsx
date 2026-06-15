@@ -65,15 +65,15 @@ export default function Home() {
           <div>
             <h2 className="text-3xl font-semibold">Ready to quote an OE list?</h2>
             <p className="mt-3 max-w-2xl text-white/70">
-              Send category, quantity, destination port, and packing preference.
-              We usually reply within 24 hours on business days.
+              Send category, quantity, destination port, and packing preference
+              by email, phone, WeChat, or WhatsApp.
             </p>
           </div>
           <Link
             className="inline-flex rounded-md bg-accent-orange px-5 py-3 font-semibold text-white hover:bg-orange-600"
-            href="/rfq"
+            href="/contact"
           >
-            Send RFQ
+            Contact Us
           </Link>
         </div>
       </section>

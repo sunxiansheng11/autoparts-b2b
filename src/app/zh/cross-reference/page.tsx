@@ -24,9 +24,9 @@ export default function ChineseCrossReferencePage() {
         <RfqProcess locale="zh" />
         <Link
           className="mt-6 inline-flex rounded-md bg-accent-orange px-5 py-3 font-semibold text-white hover:bg-orange-600"
-          href="/zh/rfq"
+          href="/zh/contact"
         >
-          上传 / 发送 OE 清单
+          邮件发送 OE 清单
         </Link>
       </div>
       <ProductSearch categories={getCategories()} locale="zh" products={getPublishedProducts()} />

@@ -17,8 +17,8 @@ export default function AutomotiveFilterSourcingGuidePage() {
         title="Automotive filter sourcing guide"
         description="Start with OE numbers, application, dimensions, target quantity, destination port, and packing preference. Confirm samples and carton details before scaling repeat orders."
       />
-      <Link className="rounded-md bg-accent-orange px-5 py-3 font-semibold text-white" href="/rfq">
-        Send filter RFQ
+      <Link className="rounded-md bg-accent-orange px-5 py-3 font-semibold text-white" href="/contact">
+        Contact filter sourcing
       </Link>
     </div>
   );

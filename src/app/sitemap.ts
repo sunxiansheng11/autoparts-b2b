@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/cross-reference",
     "/rfq",
     "/quality",
-    "/packing",
     "/shipping",
     "/contact",
     "/blog",

@@ -93,9 +93,9 @@ export default async function CategoryPage({ params }: Props) {
           </ul>
           <Link
             className="mt-6 inline-flex rounded-md bg-accent-orange px-4 py-3 font-semibold text-white"
-            href="/rfq"
+            href="/contact"
           >
-            Send category RFQ
+            Contact Us
           </Link>
         </div>
       </section>

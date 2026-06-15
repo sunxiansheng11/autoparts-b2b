@@ -26,9 +26,9 @@ export function ChineseSimplePage({
         </div>
         <Link
           className="mt-8 inline-flex rounded-md bg-accent-orange px-5 py-3 font-semibold text-white"
-          href="/zh/rfq"
+          href="/zh/contact"
         >
-          发送询盘
+          联系我们
         </Link>
       </div>
       <ContactMiniForm locale="zh" />

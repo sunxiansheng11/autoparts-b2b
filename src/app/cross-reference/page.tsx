@@ -25,9 +25,9 @@ export default function CrossReferencePage() {
         <RfqProcess />
         <Link
           className="mt-6 inline-flex rounded-md bg-accent-orange px-5 py-3 font-semibold text-white hover:bg-orange-600"
-          href="/rfq"
+          href="/contact"
         >
-          Upload your OE list
+          Email your OE list
         </Link>
       </div>
       <ProductSearch

@@ -1,12 +1,11 @@
-import { Suspense } from "react";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import { RfqForm } from "@/components/forms/RfqForm";
+import { ContactMiniForm } from "@/components/forms/ContactMiniForm";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Send RFQ",
+  title: "Contact Details",
   description:
-    "Submit an RFQ for automotive filters, wiper blades, OE lists, mixed-SKU trial orders, packing, and sample terms.",
+    "Contact us by email, phone, WeChat, or WhatsApp for automotive filters, wiper blades, OE lists, packing, and sample terms.",
   path: "/rfq",
 });
 
@@ -16,19 +15,17 @@ export default function RfqPage() {
       <div>
         <SectionHeader
           eyebrow="RFQ"
-          title="Send your automotive parts inquiry"
-          description="Share OE numbers, quantities, destination port, and packing requirements. We usually reply within 24 hours on business days."
+          title="Send your sourcing details through direct contact"
+          description="Online form collection is paused while this site is temporarily hosted as a static GitHub page. Please contact us by email, phone, WeChat, or WhatsApp."
         />
         <div className="rounded-lg border border-border bg-white p-5 text-sm leading-7 text-muted">
           <p>
-            Upload fields are reserved for the next phase. For now, paste OE
-            lists or email files to sales after submitting the form.
+            For product lists, photos, and OE spreadsheets, email is preferred
+            so matching and quotation details can be checked clearly.
           </p>
         </div>
       </div>
-      <Suspense>
-        <RfqForm />
-      </Suspense>
+      <ContactMiniForm />
     </div>
   );
 }

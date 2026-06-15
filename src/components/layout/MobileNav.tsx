@@ -72,10 +72,10 @@ export function MobileNav({
               ))}
               <Link
                 className="mt-3 rounded-md bg-accent-orange px-3 py-3 text-base font-semibold text-white"
-                href={withLocale("/rfq", locale)}
+                href={withLocale("/contact", locale)}
                 onClick={() => setOpen(false)}
               >
-                {locale === "zh" ? "发送询盘" : "Send RFQ"}
+                {locale === "zh" ? "联系我们" : "Contact Us"}
               </Link>
             </div>
           </div>

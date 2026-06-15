@@ -70,9 +70,9 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
         <Link
           className="mt-8 inline-flex rounded-md bg-accent-orange px-5 py-3 text-base font-semibold text-white"
-          href="/rfq"
+          href="/contact"
         >
-          Send RFQ
+          Contact Us
         </Link>
       </div>
     </article>

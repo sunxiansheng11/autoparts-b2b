@@ -16,8 +16,8 @@ export default function ChineseAutomotiveFilterGuidePage() {
         title="汽车滤芯采购指南"
         description="从 OE 号、车型应用、尺寸、目标数量、目的港和包装要求开始，先确认样品和外箱细节，再推进复购订单。"
       />
-      <Link className="rounded-md bg-accent-orange px-5 py-3 font-semibold text-white" href="/zh/rfq">
-        发送滤芯询盘
+      <Link className="rounded-md bg-accent-orange px-5 py-3 font-semibold text-white" href="/zh/contact">
+        联系滤芯采购
       </Link>
     </div>
   );

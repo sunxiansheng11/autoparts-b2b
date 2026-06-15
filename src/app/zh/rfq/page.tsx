@@ -1,11 +1,10 @@
-import { Suspense } from "react";
 import { SectionHeader } from "@/components/common/SectionHeader";
-import { RfqForm } from "@/components/forms/RfqForm";
+import { ContactMiniForm } from "@/components/forms/ContactMiniForm";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "发送询盘",
-  description: "提交汽车滤芯、雨刷片、OE 清单、混合 SKU 试单、包装和样品条款询盘。",
+  title: "联系方式",
+  description: "通过邮箱、电话、微信或 WhatsApp 联系汽车滤芯、雨刷片和 OE 匹配采购支持。",
   path: "/zh/rfq",
 });
 
@@ -15,16 +14,14 @@ export default function ChineseRfqPage() {
       <div>
         <SectionHeader
           eyebrow="RFQ 询盘"
-          title="发送您的汽车配件采购需求"
-          description="请提供 OE 号、数量、目的港和包装要求。我们通常会在工作日 24 小时内回复。"
+          title="请通过联系方式发送采购需求"
+          description="当前网站暂时托管在 GitHub，在线询盘表单先暂停使用。请通过邮箱、电话、微信或 WhatsApp 发送 OE 号、数量、目的港和包装要求。"
         />
         <div className="rounded-lg border border-border bg-white p-5 text-sm leading-7 text-muted">
-          <p>上传文件功能预留在下一阶段。当前可先粘贴 OE 清单，或提交后通过邮箱发送附件。</p>
+          <p>如有产品清单、图片或 OE 表格附件，建议直接发送到邮箱，便于核对匹配和报价细节。</p>
         </div>
       </div>
-      <Suspense>
-        <RfqForm locale="zh" />
-      </Suspense>
+      <ContactMiniForm locale="zh" />
     </div>
   );
 }

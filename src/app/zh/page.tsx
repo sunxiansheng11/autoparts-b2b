@@ -66,14 +66,14 @@ export default function ChineseHome() {
           <div>
             <h2 className="text-3xl font-semibold">准备发送 OE 清单询价？</h2>
             <p className="mt-3 max-w-2xl text-white/70">
-              请提供产品分类、数量、目的港和包装要求。我们通常会在工作日 24 小时内回复。
+              请通过邮箱、电话、微信或 WhatsApp 提供产品分类、数量、目的港和包装要求。
             </p>
           </div>
           <Link
             className="inline-flex rounded-md bg-accent-orange px-5 py-3 font-semibold text-white hover:bg-orange-600"
-            href="/zh/rfq"
+            href="/zh/contact"
           >
-            发送询盘
+            联系我们
           </Link>
         </div>
       </section>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle, Phone } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { getCategories } from "@/lib/categories";
 import { categoryName, localeFromPath, withLocale } from "@/lib/i18n";
@@ -27,8 +27,18 @@ export function Footer() {
               {siteConfig.salesEmail}
             </span>
             <span className="inline-flex items-center gap-2">
+              <Phone className="h-4 w-4" />
+              {locale === "zh" ? "电话" : "Phone"} {siteConfig.phone}
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="rounded bg-white/10 px-2 py-0.5 text-[11px] font-semibold">
+                {locale === "zh" ? "微信" : "WeChat"}
+              </span>
+              {siteConfig.wechat}
+            </span>
+            <span className="inline-flex items-center gap-2">
               <MessageCircle className="h-4 w-4" />
-              {siteConfig.whatsapp}
+              WhatsApp {siteConfig.whatsapp}
             </span>
           </div>
         </div>
@@ -53,7 +63,7 @@ export function Footer() {
           <p className="font-semibold">{locale === "zh" ? "采购工具" : "Buyer Tools"}</p>
           <div className="mt-4 grid gap-2 text-sm text-white/70">
             <Link href={withLocale("/cross-reference", locale)}>{locale === "zh" ? "OE 交叉查询" : "Cross Reference"}</Link>
-            <Link href={withLocale("/rfq", locale)}>{locale === "zh" ? "发送询盘" : "Send RFQ"}</Link>
+            <Link href={withLocale("/contact", locale)}>{locale === "zh" ? "联系方式" : "Contact Details"}</Link>
             <Link href={withLocale("/shipping", locale)}>{locale === "zh" ? "物流出口" : "Shipping"}</Link>
             <Link href={withLocale("/privacy", locale)}>{locale === "zh" ? "隐私说明" : "Privacy"}</Link>
           </div>
