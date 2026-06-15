@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>汽车配件 B2B 询盘站项目看板</title>
+    <style>
+      :root {
+        --navy: #0b1f3a;
+        --blue: #1f6feb;
+        --orange: #f97316;
+        --bg: #f7f8fa;
+        --text: #111827;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --white: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "Microsoft YaHei", sans-serif;
+        line-height: 1.65;
+      }
+      header {
+        background: var(--navy);
+        color: var(--white);
+        padding: 56px 24px;
+      }
+      main,
+      .wrap {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 5vw, 58px);
+        line-height: 1.1;
+      }
+      h2 {
+        margin: 0 0 18px;
+        color: var(--navy);
+        font-size: 26px;
+      }
+      p {
+        margin: 0;
+      }
+      section {
+        padding: 34px 0;
+      }
+      .subtitle {
+        max-width: 760px;
+        margin-top: 18px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 18px;
+      }
+      .grid {
+        display: grid;
+        gap: 18px;
+      }
+      .team {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 8px 24px rgba(11, 31, 58, 0.06);
+      }
+      .role {
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      .name {
+        margin-top: 8px;
+        color: var(--navy);
+        font-size: 20px;
+        font-weight: 750;
+      }
+      .muted {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .timeline {
+        display: grid;
+        gap: 14px;
+      }
+      .phase {
+        border-left: 4px solid var(--blue);
+      }
+      .done {
+        display: inline-block;
+        margin-bottom: 8px;
+        border-radius: 999px;
+        background: #e8f7f4;
+        color: #0f766e;
+        padding: 3px 10px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      ul {
+        margin: 12px 0 0;
+        padding-left: 20px;
+      }
+      code {
+        border-radius: 4px;
+        background: #eef2f7;
+        padding: 2px 5px;
+      }
+      .cta {
+        display: inline-block;
+        margin-top: 16px;
+        border-radius: 6px;
+        background: var(--orange);
+        color: white;
+        padding: 12px 16px;
+        text-decoration: none;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <h1>汽车配件 B2B 询盘站项目看板</h1>
+        <p class="subtitle">
+          以“小团队协作”的方式完成：产品数据驱动、英文 B2B 页面、RFQ 后端、SEO、
+          文档和上线流程。最终可视化交付为 Next.js 网站工程，并附本 HTML 看板。
+        </p>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>团队分工</h2>
+        <div class="grid team">
+          <article class="card">
+            <p class="role">Project Lead</p>
+            <p class="name">项目负责人</p>
+            <p class="muted">拆解 brief、控制范围、确认“不做商城，只做 B2B 询盘站”。</p>
+          </article>
+          <article class="card">
+            <p class="role">Data Engineer</p>
+            <p class="name">数据负责人</p>
+            <p class="muted">CSV 产品模型、20 条示例产品、分类 JSON、校验脚本。</p>
+          </article>
+          <article class="card">
+            <p class="role">Frontend Engineer</p>
+            <p class="name">前端负责人</p>
+            <p class="muted">Next.js App Router、Tailwind、页面、组件、响应式布局。</p>
+          </article>
+          <article class="card">
+            <p class="role">Backend Engineer</p>
+            <p class="name">后端负责人</p>
+            <p class="muted">RFQ API、Zod 校验、honeypot、防刷、Supabase / mock 保存。</p>
+          </article>
+          <article class="card">
+            <p class="role">SEO & Content</p>
+            <p class="name">SEO 内容负责人</p>
+            <p class="muted">英文文案、sitemap、robots、JSON-LD、博客基础文章。</p>
+          </article>
+          <article class="card">
+            <p class="role">QA</p>
+            <p class="name">质检负责人</p>
+            <p class="muted">数据校验、lint、build、页面生成结果和上线说明检查。</p>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2>阶段讨论与优化结果</h2>
+        <div class="timeline">
+          <article class="card phase">
+            <span class="done">Done</span>
+            <h3>定位讨论</h3>
+            <p>决定不做购物车、支付、会员；首版专注海外采购商信任感和 RFQ 转化。</p>
+          </article>
+          <article class="card phase">
+            <span class="done">Done</span>
+            <h3>数据结构讨论</h3>
+            <p>产品全部从 <code>src/data/products.csv</code> 读取，新增产品即可自动生成页面。</p>
+          </article>
+          <article class="card phase">
+            <span class="done">Done</span>
+            <h3>转化路径讨论</h3>
+            <p>产品页、Cross Reference 页和 RFQ 页都围绕 OE 匹配、MOQ、包装、交期、FOB 港口组织。</p>
+          </article>
+          <article class="card phase">
+            <span class="done">Done</span>
+            <h3>真实性优化</h3>
+            <p>示例产品明确标注 sample data；不编造证书、价格、客户案例、评分或销量。</p>
+          </article>
+          <article class="card phase">
+            <span class="done">Done</span>
+            <h3>上线检查</h3>
+            <p>已配置 README、产品更新文档、部署文档、Supabase SQL、环境变量模板。</p>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2>查看和上线</h2>
+        <div class="card">
+          <p>本地查看：</p>
+          <ul>
+            <li><code>cd /Users/suncuiying/Documents/建站外贸/autoparts-b2b</code></li>
+            <li><code>npm install</code></li>
+            <li><code>npm run dev</code></li>
+            <li>打开 <code>http://localhost:3000</code></li>
+          </ul>
+          <p style="margin-top: 16px">上线方式：推送到 GitHub，Vercel 选择该项目，构建命令为 <code>npm run build</code>。</p>
+          <a class="cta" href="../README.md">查看 README</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

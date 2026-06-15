@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Oil Filters",
+    "slug": "oil-filters",
+    "description": "Spin-on and cartridge oil filters for aftermarket importers and distributor line cards.",
+    "hero": "Source oil filters with OE number matching, sample support, neutral packing, and mixed-SKU trial order coordination.",
+    "applications": ["Passenger cars", "Light commercial vehicles", "Repair chain replenishment", "Aftermarket distributor ranges"],
+    "faqs": [
+      {
+        "question": "Can you match oil filters by OE number?",
+        "answer": "Yes. Send OE numbers, supplier references, dimensions, or product photos. We verify fitment and confirm suitable part numbers before quoting."
+      },
+      {
+        "question": "Can trial orders mix several SKUs?",
+        "answer": "Mixed-SKU trial orders are supported when MOQ and carton packing are practical for the selected items."
+      }
+    ]
+  },
+  {
+    "name": "Air Filters",
+    "slug": "air-filters",
+    "description": "Panel and round air filters for fast-moving aftermarket sourcing programs.",
+    "hero": "Build a practical air filter range with clean data, application notes, and packaging options for import markets.",
+    "applications": ["Fast-moving filter programs", "Workshop supply", "Marketplace sellers", "Importer private label catalogs"],
+    "faqs": [
+      {
+        "question": "What information is needed for air filter matching?",
+        "answer": "OE numbers, length, width, height, photos, and vehicle application are the most useful inputs."
+      },
+      {
+        "question": "Can packaging be neutral?",
+        "answer": "Neutral cartons and labels are commonly supported. Custom color boxes can be discussed after design and quantity confirmation."
+      }
+    ]
+  },
+  {
+    "name": "Cabin Filters",
+    "slug": "cabin-filters",
+    "description": "Cabin air filters and activated carbon options for passenger car aftermarket channels.",
+    "hero": "Source cabin filters by OE reference, dimension, media type, and market packaging requirement.",
+    "applications": ["Retail replacement ranges", "E-commerce bundles", "Repair chain maintenance kits", "Distributor stock programs"],
+    "faqs": [
+      {
+        "question": "Do you support activated carbon cabin filters?",
+        "answer": "Sample data includes both standard and activated carbon options. Real availability is confirmed after OE and quantity review."
+      },
+      {
+        "question": "How are cabin filters packed?",
+        "answer": "Common options include neutral box, color box, bulk carton, and carton labels for mixed-SKU shipments."
+      }
+    ]
+  },
+  {
+    "name": "Fuel Filters",
+    "slug": "fuel-filters",
+    "description": "Inline and cartridge fuel filters for targeted aftermarket replacement programs.",
+    "hero": "Coordinate fuel filter sourcing with cross references, application checks, and export-ready carton details.",
+    "applications": ["Diesel maintenance ranges", "Gasoline inline replacements", "Fleet procurement", "Distributor line expansion"],
+    "faqs": [
+      {
+        "question": "Can you confirm fuel filter dimensions?",
+        "answer": "Dimensions can be checked against sample photos, drawings, and supplier data before quotation."
+      },
+      {
+        "question": "Are certificates listed publicly?",
+        "answer": "No fake certificates are published. Factory documents can be shared after product and supplier confirmation when available."
+      }
+    ]
+  },
+  {
+    "name": "Wiper Blades",
+    "slug": "wiper-blades",
+    "description": "Universal, hybrid, and flat wiper blades for wholesalers and e-commerce sellers.",
+    "hero": "Develop wiper blade SKUs with size options, adapter notes, packaging choices, and sample terms.",
+    "applications": ["Wholesaler ranges", "E-commerce multipacks", "Seasonal promotions", "Fleet replacement programs"],
+    "faqs": [
+      {
+        "question": "Can wiper blade sizes be mixed?",
+        "answer": "Mixed sizes can be quoted when quantities and carton planning are clear."
+      },
+      {
+        "question": "Can you support private label packing?",
+        "answer": "Custom packaging can be discussed after artwork, quantity, and market requirements are confirmed."
+      }
+    ]
+  }
+]
