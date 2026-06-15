@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import type { Product } from "@/types/product";
 import { Badge } from "@/components/common/Badge";
 import { categoryName, type Locale, withLocale } from "@/lib/i18n";
+import { assetPath } from "@/lib/site";
 
 export function ProductCard({
   product,
@@ -23,7 +24,7 @@ export function ProductCard({
             className="object-cover"
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            src={product.image_main}
+            src={assetPath(product.image_main)}
           />
         </div>
       </Link>

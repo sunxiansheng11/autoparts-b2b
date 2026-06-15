@@ -8,7 +8,14 @@ export const siteConfig = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || site.whatsapp,
 };
 
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export function absoluteUrl(path = "/") {
   const base = siteConfig.siteUrl.replace(/\/$/, "");
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export function assetPath(path: string) {
+  if (!path.startsWith("/") || path.startsWith("http")) return path;
+  return `${basePath}${path}`;
 }

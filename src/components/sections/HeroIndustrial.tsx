@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { type Locale, withLocale } from "@/lib/i18n";
+import { assetPath } from "@/lib/site";
 
 const proofPoints = {
   en: [
@@ -70,7 +71,7 @@ export function HeroIndustrial({ locale = "en" }: { locale?: Locale }) {
             className="h-full w-full object-cover"
             height={887}
             priority
-            src="/og/autoparts-hero.png"
+            src={assetPath("/og/autoparts-hero.png")}
             width={1774}
           />
         </div>

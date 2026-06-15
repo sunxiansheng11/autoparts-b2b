@@ -12,6 +12,7 @@ import { categoryName } from "@/lib/i18n";
 import { getProduct, getPublishedProducts, getRelatedProducts } from "@/lib/products";
 import { breadcrumbSchema, productSchema } from "@/lib/schema";
 import { createMetadata } from "@/lib/seo";
+import { assetPath } from "@/lib/site";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
 
@@ -69,7 +70,7 @@ export default async function ChineseProductDetailPage({ params }: Props) {
                 className="object-cover"
                 fill
                 priority
-                src={product.image_main}
+                src={assetPath(product.image_main)}
               />
             </div>
             <div>
